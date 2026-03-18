@@ -51,7 +51,12 @@
       "Bash(/Users/kaitlynhurley/.node/bin/node ./node_modules/.bin/next dev --port 3000)",
       "Bash(/Users/kaitlynhurley/.node/bin/node ./node_modules/.bin/next dev --port 3000 --no-turbo)",
       "Bash(NEXT_EXPERIMENTAL_TURBO=0 /Users/kaitlynhurley/.node/bin/node ./node_modules/.bin/next dev --port 3000)",
-      "Bash(ln -sf /Users/kaitlynhurley/.node/bin/npm /usr/local/bin/npm)"
+      "Bash(ln -sf /Users/kaitlynhurley/.node/bin/npm /usr/local/bin/npm)",
+      "WebFetch(domain:job-boards.greenhouse.io)",
+      "Bash(git rm:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
     ]
   }
 }

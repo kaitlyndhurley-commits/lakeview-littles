@@ -8,16 +8,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        forest: '#1D4D2E',  // deep green — primary brand anchor
-        coral:  '#EF4444',  // vivid tomato red
-        teal:   '#2DD4BF',  // bright aqua-teal
-        sunny:  '#FBBF24',  // warm bright amber
-        mint:   '#10B981',  // emerald green
-        plum:   '#9333EA',  // electric purple
-        surface: '#F7F8FA',
-        'border-subtle': '#EAEAEE',
-        'text-muted': '#71717A',
-        ink: '#1C1C22',
+        forest: '#7B3F6E',  // berry — primary brand anchor
+        coral:  '#E8634A',  // terracotta-coral — CTAs, highlights
+        teal:   '#7BA8C4',  // lake blue — water/cool relief
+        sunny:  '#F2C46D',  // honey — secondary accent
+        mint:   '#8BAF8A',  // sage — parks/nature
+        plum:   '#C4A8E8',  // soft lavender — infant age tag
+        surface: '#FAFAF5', // warm cream
+        'border-subtle': '#E4E4E7',
+        'text-muted': '#7A7570',
+        ink: '#2A1F2E',
       },
       fontFamily: {
         display: ['var(--font-sora)', 'sans-serif'],

@@ -6,7 +6,7 @@ const AGE_CONFIG: Record<AgeRange, { label: string; bg: string; text: string }> 
   toddler:      { label: 'Toddler 1–3',   bg: 'bg-coral/15',   text: 'text-red-600' },
   preschool:    { label: 'Preschool 3–5', bg: 'bg-sunny/25',   text: 'text-amber-700' },
   'school-age': { label: 'School Age 5+', bg: 'bg-mint/15',    text: 'text-emerald-700' },
-  'all-ages':   { label: 'All Ages',      bg: 'bg-forest/10',  text: 'text-green-800' },
+  'all-ages':   { label: 'All Ages',      bg: 'bg-forest/10',  text: 'text-forest' },
 }
 
 interface AgeTagProps {

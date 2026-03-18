@@ -6,9 +6,9 @@ import Link from 'next/link'
 /* ────────────────────────────────────────────────────────
    BRAND COLORS
 ──────────────────────────────────────────────────────── */
-const F  = '#1D4D2E'  // forest green
-const CO = '#EF4444'  // coral (vivid red)
-const TL = '#2DD4BF'  // teal (bright aqua)
+const F  = '#7B3F6E'  // berry — primary anchor
+const CO = '#E8634A'  // terracotta-coral — pop/CTAs
+const TL = '#7BA8C4'  // lake blue — water
 
 /* ────────────────────────────────────────────────────────
    6-POINTED STAR PATHS (Chicago flag star)
@@ -127,8 +127,42 @@ function MarkLakefront({ px = 80 }: { px?: number }) {
   )
 }
 
-/**
- * D: Chicago skyline — identifiable buildings only, no star.
+/** Parametric lakefront mark — accepts custom colors for palette comparisons */
+function MarkLakefrontColored({ px = 80, anchor, pop, water }: { px?: number; anchor: string; pop: string; water: string }) {
+  return (
+    <svg width={px} height={px} viewBox="0 0 100 100" fill="none">
+      <polygon points={STAR6_SKY} fill={pop} />
+      <rect x="2"  y="69" width="5"  height="9"  rx="1" fill={anchor} />
+      <rect x="8"  y="65" width="3"  height="13" rx="1" fill={anchor} />
+      <rect x="13" y="48" width="14" height="30" rx="1" fill={anchor} />
+      <rect x="14" y="40" width="12" height="8"  rx="1" fill={anchor} />
+      <rect x="16" y="32" width="8"  height="8"  rx="1" fill={anchor} />
+      <rect x="16" y="19" width="3"  height="13" rx="1" fill={anchor} />
+      <rect x="21" y="19" width="3"  height="13" rx="1" fill={anchor} />
+      <rect x="29" y="62" width="4"  height="16" rx="1" fill={anchor} />
+      <rect x="34" y="57" width="3"  height="21" rx="1" fill={anchor} />
+      <polygon points="39,78 53,78 50,40 42,40" fill={anchor} />
+      <line x1="39" y1="78" x2="50" y2="40" stroke="white" strokeWidth="1.3" />
+      <line x1="53" y1="78" x2="42" y2="40" stroke="white" strokeWidth="1.3" />
+      <rect x="43" y="33" width="2"  height="7"  rx="0.5" fill={anchor} />
+      <rect x="48" y="33" width="2"  height="7"  rx="0.5" fill={anchor} />
+      <rect x="55" y="67" width="4"  height="11" rx="1" fill={anchor} />
+      <rect x="60" y="63" width="3"  height="15" rx="1" fill={anchor} />
+      <rect x="64" y="69" width="3"  height="9"  rx="1" fill={anchor} />
+      <circle cx="83" cy="60" r="10" fill={anchor} />
+      <line x1="73"    y1="60"    x2="93"    y2="60"    stroke="white" strokeWidth="0.9" />
+      <line x1="83"    y1="50"    x2="83"    y2="70"    stroke="white" strokeWidth="0.9" />
+      <line x1="75.93" y1="52.93" x2="90.07" y2="67.07" stroke="white" strokeWidth="0.9" />
+      <line x1="90.07" y1="52.93" x2="75.93" y2="67.07" stroke="white" strokeWidth="0.9" />
+      <circle cx="83" cy="60" r="2" fill="white" />
+      <line x1="79" y1="70" x2="77" y2="78" stroke={anchor} strokeWidth="1.8" />
+      <line x1="87" y1="70" x2="89" y2="78" stroke={anchor} strokeWidth="1.8" />
+      <path d="M 0 78 C 15 73 30 83 50 78 C 70 73 85 83 100 78 L 100 95 L 0 95 Z" fill={water} opacity="0.85" />
+    </svg>
+  )
+}
+
+/** D: Chicago skyline — identifiable buildings only, no star.
  * Willis Tower, John Hancock, Navy Pier Ferris Wheel + lake.
  */
 function MarkSkyline({ px = 80 }: { px?: number }) {
@@ -201,7 +235,7 @@ function WordmarkRoundel({ dark }: { dark: boolean }) {
       <div style={{
         fontSize: '0.5em', fontWeight: 800, letterSpacing: '0.22em',
         textTransform: 'uppercase',
-        color: dark ? 'rgba(255,255,255,0.55)' : '#5A8C6E',
+        color: dark ? 'rgba(255,255,255,0.55)' : '#A87098',
       }}>LAKEVIEW</div>
       <div style={{
         fontSize: '1em', fontWeight: 900, letterSpacing: '0.08em',
@@ -227,13 +261,17 @@ function WordmarkStar({ dark }: { dark: boolean }) {
 
 function WordmarkSkyline({ dark }: { dark: boolean }) {
   return (
-    <div style={{ fontFamily: 'Nunito, sans-serif', lineHeight: 1.2 }}>
-      <div style={{ fontSize: '0.55em', fontWeight: 700, color: dark ? 'rgba(255,255,255,0.6)' : '#666' }}>
-        Lakeview
-      </div>
-      <div style={{ fontSize: '1em', fontWeight: 900, color: dark ? '#fff' : F }}>
-        Littles
-      </div>
+    <div style={{ fontFamily: 'Nunito, sans-serif', lineHeight: 1.1 }}>
+      <div style={{
+        fontSize: '0.5em', fontWeight: 800, letterSpacing: '0.22em',
+        textTransform: 'uppercase',
+        color: dark ? 'rgba(255,255,255,0.55)' : '#A87098',
+      }}>LAKEVIEW</div>
+      <div style={{
+        fontSize: '1em', fontWeight: 900, letterSpacing: '0.08em',
+        textTransform: 'uppercase',
+        color: dark ? '#fff' : F,
+      }}>LITTLES</div>
     </div>
   )
 }
@@ -522,6 +560,125 @@ export default function LogoWorkshopPage() {
           ]}
         />
 
+      </div>
+
+      {/* ── Palette Comparison: Star Over the Skyline ── */}
+      <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 24px 60px' }}>
+        <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#AAA', marginBottom: 8 }}>
+          Color Palette Comparison — C: Star Over the Skyline
+        </div>
+        <div style={{ fontSize: 22, fontWeight: 900, color: '#1C1B1A', marginBottom: 4 }}>Which palette feels right?</div>
+        <div style={{ fontSize: 14, color: '#888', marginBottom: 28 }}>Same mark, two different vibes.</div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+
+          {/* Option 1 — Warm Navy */}
+          {(() => {
+            const A = '#1B3A5C', PO = '#E8634A', W = '#7BA8C4'
+            return (
+              <div style={{ background: 'white', border: '1.5px solid #E4E4E7', borderRadius: 20, overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.05)' }}>
+                <div style={{ background: A, padding: '16px 22px' }}>
+                  <div style={{ fontWeight: 900, fontSize: 16, color: 'white' }}>Option 1 — Warm Navy</div>
+                  <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)', marginTop: 2 }}>"I have my life together and I'm fun at dinner parties"</div>
+                </div>
+                <div style={{ display: 'flex', gap: 0, borderBottom: '1px solid #F0F0F0' }}>
+                  {[
+                    { hex: A,         label: 'Anchor' },
+                    { hex: PO,        label: 'Pop' },
+                    { hex: W,         label: 'Lake' },
+                    { hex: '#F2C46D', label: 'Honey' },
+                    { hex: '#FAFAF5', label: 'Base', border: true },
+                  ].map(({ hex, label, border }) => (
+                    <div key={hex} style={{ flex: 1 }}>
+                      <div style={{ height: 36, background: hex, border: border ? '1px solid #E4E4E7' : undefined }} />
+                      <div style={{ padding: '4px 6px', fontSize: 9, fontWeight: 700, color: '#AAA', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  {/* Nav */}
+                  <div>
+                    <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#CCC', marginBottom: 8 }}>Navigation bar</div>
+                    <div style={{ background: '#FAFAF5', border: '1.5px solid #EAEAEE', borderRadius: 10, padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <MarkLakefrontColored px={38} anchor={A} pop={PO} water={W} />
+                        <div style={{ fontFamily: 'Nunito, sans-serif', lineHeight: 1.1 }}>
+                          <div style={{ fontSize: 6.5, fontWeight: 800, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#4A7A9E' }}>LAKEVIEW</div>
+                          <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: '0.08em', textTransform: 'uppercase', color: A }}>LITTLES</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Hero */}
+                  <div>
+                    <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#CCC', marginBottom: 8 }}>Hero / large</div>
+                    <div style={{ background: '#FAFAF5', border: '1.5px solid #EAEAEE', borderRadius: 10, padding: '24px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+                      <div style={{ fontFamily: 'Nunito, sans-serif', lineHeight: 1.1, textAlign: 'center' }}>
+                        <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#4A7A9E' }}>LAKEVIEW</div>
+                        <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: '0.08em', textTransform: 'uppercase', color: A }}>LITTLES</div>
+                      </div>
+                      <MarkLakefrontColored px={100} anchor={A} pop={PO} water={W} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          })()}
+
+          {/* Option 2 — Berry */}
+          {(() => {
+            const A = '#7B3F6E', PO = '#E8634A', W = '#8BAF8A'
+            return (
+              <div style={{ background: 'white', border: '1.5px solid #E4E4E7', borderRadius: 20, overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.05)' }}>
+                <div style={{ background: A, padding: '16px 22px' }}>
+                  <div style={{ fontWeight: 900, fontSize: 16, color: 'white' }}>Option 2 — Berry</div>
+                  <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)', marginTop: 2 }}>"I have a kid on my hip and a strong opinion about playgrounds"</div>
+                </div>
+                <div style={{ display: 'flex', gap: 0, borderBottom: '1px solid #F0F0F0' }}>
+                  {[
+                    { hex: A,         label: 'Anchor' },
+                    { hex: PO,        label: 'Pop' },
+                    { hex: W,         label: 'Sage' },
+                    { hex: '#F2C46D', label: 'Honey' },
+                    { hex: '#FAFAF5', label: 'Base', border: true },
+                  ].map(({ hex, label, border }) => (
+                    <div key={hex} style={{ flex: 1 }}>
+                      <div style={{ height: 36, background: hex, border: border ? '1px solid #E4E4E7' : undefined }} />
+                      <div style={{ padding: '4px 6px', fontSize: 9, fontWeight: 700, color: '#AAA', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  {/* Nav */}
+                  <div>
+                    <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#CCC', marginBottom: 8 }}>Navigation bar</div>
+                    <div style={{ background: '#FAFAF5', border: '1.5px solid #EAEAEE', borderRadius: 10, padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <MarkLakefrontColored px={38} anchor={A} pop={PO} water={W} />
+                        <div style={{ fontFamily: 'Nunito, sans-serif', lineHeight: 1.1 }}>
+                          <div style={{ fontSize: 6.5, fontWeight: 800, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#A87098' }}>LAKEVIEW</div>
+                          <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: '0.08em', textTransform: 'uppercase', color: A }}>LITTLES</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Hero */}
+                  <div>
+                    <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#CCC', marginBottom: 8 }}>Hero / large</div>
+                    <div style={{ background: '#FAFAF5', border: '1.5px solid #EAEAEE', borderRadius: 10, padding: '24px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+                      <div style={{ fontFamily: 'Nunito, sans-serif', lineHeight: 1.1, textAlign: 'center' }}>
+                        <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#A87098' }}>LAKEVIEW</div>
+                        <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: '0.08em', textTransform: 'uppercase', color: A }}>LITTLES</div>
+                      </div>
+                      <MarkLakefrontColored px={100} anchor={A} pop={PO} water={W} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          })()}
+
+        </div>
       </div>
 
       <div style={{ textAlign: 'center', padding: '0 24px 50px', color: '#C0C0C8', fontSize: 13 }}>

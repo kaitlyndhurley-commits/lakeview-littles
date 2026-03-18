@@ -101,7 +101,7 @@ export default function EventsPage() {
           <p className="text-text-muted mb-6">Help us keep this calendar complete for the whole neighborhood.</p>
           <a
             href="mailto:hello@lakeviewlittles.com?subject=Event Submission"
-            className="bg-forest text-white font-semibold px-6 py-3 rounded-2xl hover:bg-green-900 transition-colors inline-block"
+            className="bg-forest text-white font-semibold px-6 py-3 rounded-2xl hover:opacity-90 transition-opacity inline-block"
           >
             Submit an Event →
           </a>
