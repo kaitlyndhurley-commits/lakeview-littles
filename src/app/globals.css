@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sora: 'Sora', sans-serif;
+  --font-nunito: 'Nunito', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+.animate-fade-up { opacity: 0; animation-fill-mode: forwards; }
+
+/* Prose styles for blog content */
+.prose-lakeview h1,
+.prose-lakeview h2,
+.prose-lakeview h3 {
+  font-family: var(--font-sora);
+  font-weight: 700;
+  color: #1C1C22;
+}
+.prose-lakeview h1 { font-size: 2.25rem; margin-bottom: 1.5rem; }
+.prose-lakeview h2 { font-size: 1.5rem; margin-top: 2.5rem; margin-bottom: 1rem; }
+.prose-lakeview h3 { font-size: 1.125rem; margin-top: 2rem; margin-bottom: 0.75rem; }
+.prose-lakeview p { color: #3d3d45; line-height: 1.8; margin-bottom: 1.25rem; }
+.prose-lakeview ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; }
+.prose-lakeview li { color: #3d3d45; line-height: 1.8; margin-bottom: 0.5rem; }
+.prose-lakeview strong { color: #1C1C22; font-weight: 700; }
